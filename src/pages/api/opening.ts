@@ -26,7 +26,7 @@ export default function(req: NextApiRequest, res: NextApiResponse) {
                 return testForCompleteMatch
             } else {
                 for (let i = moveList.length; i >= 0; i--) {
-                    const query = formatQuery.byMoves(startIndex, moveList.splice(0, i))
+                    const query = formatQuery.openingByMoves(startIndex, moveList.splice(0, i))
                     const result = await prisma.opening.findRaw({
                         filter: {
                             $and: query
